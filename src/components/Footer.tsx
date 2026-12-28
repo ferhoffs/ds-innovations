@@ -14,7 +14,7 @@ export function Footer() {
     <footer className="relative overflow-hidden bg-[#0f0d0d]">
       <div className="gutter relative z-10 grid gap-10 pt-16 md:gap-14 pb-[27vw] md:grid-cols-[1.6fr_1fr_1fr] md:pt-28 md:pb-[13vw]">
         <div>
-          <p className="display -mt-[0.06em] text-[calc((100vw-2.5rem)*0.115)] whitespace-nowrap md:text-[clamp(2.4rem,5.4vw,5.6rem)]">Bring us <br className="max-md:hidden" />your car.</p>
+          <p className="display -mt-[0.06em] text-[calc((100vw-2*clamp(1.25rem,4vw,4.5rem))*0.129)] whitespace-nowrap md:text-[clamp(2.4rem,5.4vw,5.6rem)]">Bring us <br className="max-md:hidden" />your car.</p>
           <div className="mt-7 flex items-stretch gap-5 md:mt-10 md:gap-6">
             <Logo className="h-23 w-auto shrink-0 text-bone" />
             <div className="flex grow flex-col items-stretch justify-between md:grow-0 md:items-start">

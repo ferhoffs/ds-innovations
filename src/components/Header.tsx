@@ -87,7 +87,7 @@ export function Header() {
               <Link key={n.href} href={n.href} onPointerEnter={hover(false)} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="link">{n.label}</Link>
             ))}
           </nav>
-          <button type="button" className="burger md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+          <button type="button" className="burger max-md:order-last md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
             <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><circle className="ring" cx="22" cy="22" r="21" pathLength="1" /></svg>
             <i /><i /><i />
           </button>

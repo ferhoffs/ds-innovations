@@ -3,13 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { gallery } from "@/content";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 /** On wide screens vertical scroll drives the strip sideways. On phones it is a normal swipe. */
 export function GalleryStrip() {
   const root = useRef<HTMLElement>(null);
+  const hinted = useRef(false);
   useGSAP(() => {
-    gsap.matchMedia().add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 900px) and (prefers-reduced-motion: no-preference)", () => {
       const track = root.current!.querySelector<HTMLElement>(".gs-track")!;
       const dist = () => track.scrollWidth - innerWidth;
       const fit = () => { root.current!.style.height = `${innerHeight + dist()}px`; };
@@ -19,6 +21,25 @@ export function GalleryStrip() {
         gsap.fromTo(im, { xPercent: -7 }, { xPercent: 7, ease: "none", scrollTrigger: { trigger: im.parentElement, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
       });
       return () => { root.current?.style.removeProperty("height"); };
+    });
+    // Phones: one light push, the first time the strip comes into view, shows there is more to the side
+    mm.add("(max-width: 899px) and (prefers-reduced-motion: no-preference)", () => {
+      const track = root.current!.querySelector<HTMLElement>(".gs-track")!;
+      const push = gsap.timeline({ paused: true })
+        .to(track.children, { x: -64, duration: 0.5, ease: "power2.out", stagger: 0.03 })
+        .to(track.children, { x: 0, duration: 0.95, ease: "back.out(1.5)", stagger: 0.03 }, "+=0.06");
+      // A visitor who is already swiping doesn't need the hint
+      const stop = () => { hinted.current = true; push.progress(1); };
+      ScrollTrigger.create({
+        trigger: track, start: "center 72%", once: true,
+        onEnter: () => {
+          if (hinted.current || track.scrollLeft > 4) return;
+          hinted.current = true;
+          push.play();
+        },
+      });
+      track.addEventListener("touchstart", stop, { passive: true, once: true });
+      return () => track.removeEventListener("touchstart", stop);
     });
   }, { scope: root });
   return (
