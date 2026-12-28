@@ -11,7 +11,7 @@ const socials = [
 export function Footer() {
   const c = site.contact;
   return (
-    <footer className="relative overflow-hidden bg-[#0f0d0d]">
+    <footer className="relative overflow-hidden bg-[#141313]">
       <div className="gutter relative z-10 grid gap-10 pt-16 md:gap-14 pb-[27vw] md:grid-cols-[1.6fr_1fr_1fr] md:pt-28 md:pb-[13vw]">
         <div>
           <p className="display -mt-[0.06em] text-[calc((100vw-2*clamp(1.25rem,4vw,4.5rem))*0.129)] whitespace-nowrap md:text-[clamp(2.4rem,5.4vw,5.6rem)]">Bring us <br className="max-md:hidden" />your car.</p>

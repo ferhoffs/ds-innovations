@@ -48,7 +48,7 @@ export function Hours() {
           const h = hours[days[0]];
           const today = !!now && days.includes(now.day);
           return (
-            <div key={h.day} className={`flex justify-between gap-6 border-b border-[#33231d] py-2.5 ${today ? "font-semibold text-amber" : "text-[#d8ccc6]"}`}>
+            <div key={h.day} className={`flex justify-between gap-6 border-b border-[#463c38] py-2.5 ${today ? "font-semibold text-amber" : "text-[#d8ccc6]"}`}>
               <dt>{h.day}{days.length > 1 && ` ${days.length > 2 ? "–" : "&"} ${hours[days.at(-1)!].day}`}{today && <span className="sr-only"> (includes today)</span>}</dt>
               <dd className="tabular-nums">{h.open === null ? "Closed" : `${fmt(h.open)} to ${fmt(h.close!)}`}</dd>
             </div>

@@ -21,7 +21,7 @@ export default function Services() {
             <p className="mt-6 max-w-[28ch] text-2xl leading-snug">{s.line}</p>
             <p className="mt-5 max-w-[56ch] text-lg text-ash">{s.body}</p>
             <ul className="mt-9 grid gap-x-10 min-[1360px]:grid-cols-2">
-              {s.items.map((t) => <li key={t} className="dot border-b border-[#33231d] py-3 text-lg">{t}</li>)}
+              {s.items.map((t) => <li key={t} className="dot border-b border-[#463c38] py-3 text-lg">{t}</li>)}
             </ul>
           </div>
         </section>
@@ -46,7 +46,7 @@ export default function Services() {
           })}
         </ul>
       </section>
-      <section className="relative overflow-hidden bg-[radial-gradient(110%_130%_at_0%_100%,#ffab36_0%,#ff5510_24%,#c81f00_46%,#360700_74%,#060404_100%)]">
+      <section className="relative overflow-hidden bg-[radial-gradient(110%_130%_at_0%_100%,#ffab36_0%,#ff5510_24%,#c81f00_46%,#360700_74%,#1d1c1c_100%)]">
         <div className="gutter py-24 md:py-36">
           <h2 className="display text-[clamp(2.4rem,5.4vw,5.6rem)]">How a build goes.</h2>
           <ol className="mt-14 grid gap-10 md:mt-24 md:grid-cols-4 md:gap-8">

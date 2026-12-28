@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #060404;
-  --color-coal: #130d0b;
+  --color-ink: #1d1c1c;
+  --color-coal: #292726;
   --color-bone: #f6f0ec;
   --color-ash: #ada29d;
   --color-ember: #ff3b0a;
@@ -75,7 +75,7 @@ p { text-wrap: pretty; }
   .btn:active { scale: 0.96; }
   .btn:focus-visible { outline-offset: -5px; outline-color: #160400; }
   .btn-hot { color: #170500; background: linear-gradient(100deg, #ff5a1f, #ff8a1f 70%, #ffc44d); --light: #fff 0%, #fff3d6cc 35%, #ffd98a00 100%; }
-  .btn-dark { color: var(--color-bone); background: #2a1d19; --light: #ffc44d 0%, #ff8a1f 40%, #ff4a12 99%, #ff4a1200 100%; }
+  .btn-dark { color: var(--color-bone); background: #393331; --light: #ffc44d 0%, #ff8a1f 40%, #ff4a12 99%, #ff4a1200 100%; }
   .btn-dark:focus-visible { outline-color: var(--color-gold); }
   @media (hover: hover) {
     .btn:hover { box-shadow: 0 0 0 1px #ff8a1f80, 0 0 26px #ff5a1f8c, 0 0 70px #ff3b0a4d; }
@@ -113,7 +113,7 @@ p { text-wrap: pretty; }
     .cap-soft { font-size: 1rem; color: var(--color-bone); opacity: 0; translate: 0 0.6rem; transition: opacity 0.35s, translate 0.5s var(--ease-out-expo); }
     :is(figure, button):hover .cap-soft, button:focus-visible .cap-soft { opacity: 1; translate: 0 0; }
   }
-  .field { width: 100%; background: #1a1210; border: 1px solid #5b4238; padding: 0.85rem 1rem; color: var(--color-bone); min-height: 3.25rem; transition: border-color 0.25s, background 0.25s; }
+  .field { width: 100%; background: #292625; border: 1px solid #5b4238; padding: 0.85rem 1rem; color: var(--color-bone); min-height: 3.25rem; transition: border-color 0.25s, background 0.25s; }
   .field::placeholder { color: #a3958e; }
   .field:hover { border-color: #8a6251; }
   .field:focus { outline: 2px solid var(--color-ember); outline-offset: 0; border-color: transparent; }

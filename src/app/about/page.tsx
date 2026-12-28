@@ -27,12 +27,12 @@ export default function About() {
           </div>
         </div>
       </section>
-      <Parallax src="/images/sign-wheel.webp" alt="Custom wheel in front of a neon Dark Side logo" ratio="16/9" sizes="100vw" />
+      <Parallax src="/images/sign-wheel.webp" alt="Custom wheel in front of a neon Dark Side logo" ratio="16/9" sizes="100vw" className="mix-blend-lighten" />
       <section className="gutter py-24 md:py-40">
         <h2 className="display text-[clamp(2.2rem,4.8vw,5rem)]">House rules.</h2>
         <dl className="mt-12 md:mt-20">
           {beliefs.map((b) => (
-            <div key={b.t} className="group grid gap-3 border-t border-[#33231d] py-8 md:grid-cols-2 md:items-baseline md:py-10">
+            <div key={b.t} className="group grid gap-3 border-t border-[#463c38] py-8 md:grid-cols-2 md:items-baseline md:py-10">
               <dt className="display text-[clamp(1.9rem,3.6vw,3.6rem)] transition-[color,translate] duration-500 ease-out-expo group-hover:translate-x-4 group-hover:text-ember">{b.t}</dt>
               <dd className="max-w-[46ch] text-lg text-ash">{b.d}</dd>
             </div>

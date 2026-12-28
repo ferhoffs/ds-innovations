@@ -60,7 +60,7 @@ export function TexasMap() {
   return (
     <div className="relative" style={{ aspectRatio: `${W}/${H}` }}>
       <canvas ref={ref} role="img" aria-label="Map of Texas with Dallas highlighted" className="h-full w-full" />
-      <span aria-hidden="true" className="absolute -translate-y-1/2 pl-9 text-lg font-semibold [text-shadow:0_0_12px_#060404,0_0_6px_#060404]" style={{ left: `${(DAL[0] / W) * 100}%`, top: `${(DAL[1] / H) * 100}%` }}>Dallas</span>
+      <span aria-hidden="true" className="absolute -translate-y-1/2 pl-9 text-lg font-semibold [text-shadow:0_0_12px_#1d1c1c,0_0_6px_#1d1c1c]" style={{ left: `${(DAL[0] / W) * 100}%`, top: `${(DAL[1] / H) * 100}%` }}>Dallas</span>
     </div>
   );
 }

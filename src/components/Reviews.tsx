@@ -64,7 +64,7 @@ export function Reviews() {
     <section ref={root} aria-labelledby="reviews" className="relative flex flex-col justify-center overflow-hidden py-20 md:pt-32 lg:min-h-svh md:pb-10">
       <Clip {...reviewClip} className="absolute inset-0" />
       {/* Darkens the left for the words and melts the edges into the sections around it */}
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,#060404,#06040400_26%,#06040400_80%,#060404),linear-gradient(to_right,#06040499,#0604041a_60%,transparent)]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(to_bottom,#1d1c1c,#1d1c1c00_26%,#1d1c1c00_80%,#1d1c1c),linear-gradient(to_right,#06040499,#0604041a_60%,transparent)]" />
       <div className="gutter relative w-full">
         <h2 id="reviews" className="display mb-8 text-[clamp(2.2rem,min(4.4vw,8.5svh),4.6rem)] md:mb-[min(2.5rem,4svh)]">From the driver&apos;s seat.</h2>
         <div className="grid items-center md:grid-cols-12">

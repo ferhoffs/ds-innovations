@@ -52,7 +52,7 @@ export function QuoteForm() {
           {[...allServices.map((s) => s.name), "Something else"].map((n) => (
             <label key={n} className="cursor-pointer">
               <input type="checkbox" name="service" value={n} className="peer sr-only" />
-              <span className="flex min-h-12 items-center rounded-full border border-[#5b4238] bg-[#1a1210] px-5 transition-colors peer-checked:border-ember peer-checked:bg-ember peer-checked:text-[#170500] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-gold hover:border-[#a2715b]">{n}</span>
+              <span className="flex min-h-12 items-center rounded-full border border-[#5b4238] bg-[#292625] px-5 transition-colors peer-checked:border-ember peer-checked:bg-ember peer-checked:text-[#170500] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-gold hover:border-[#a2715b]">{n}</span>
             </label>
           ))}
         </div>
