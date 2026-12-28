@@ -99,7 +99,7 @@ export function Header() {
           {[{ href: "/", label: "Home" }, ...nav].map((n) => (
             <div key={n.href}>
               <div className="flex items-center justify-between">
-                <Link href={n.href} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="display py-2 text-[13vw] aria-[current=page]:text-[#c92a00]">{n.label}</Link>
+                <Link href={n.href} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="display py-2 text-[13vw] aria-[current=page]:text-[#ff5a1f]">{n.label}</Link>
                 {n.href === "/services" && <button type="button" aria-label="All services" aria-expanded={sub} aria-controls="menu-services" onClick={() => setSub(!sub)} className="grid h-13 w-13 place-items-center rounded-full border border-ink/35 [&_svg]:w-5"><Chevron up={sub} /></button>}
               </div>
               {n.href === "/services" && (
