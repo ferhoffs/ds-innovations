@@ -12,8 +12,10 @@ void main(){
   float near=exp(-pow((c-m.x)*7.,2.))*.16*m.y;
   float top=.07+ramp*.6+beat*.42+near+.035*sin(i*.9+t*.7)
     +shape*(.09*sin(c*11.-t*1.1)+.05*sin(c*23.+t*.8));
-  float v=smoothstep(top,top*.1,u.y);
-  float saw=pow(f,2.2)*smoothstep(1.,.985,f);
+  // The waves can push a bar below the floor. Unclamped, the fade flips and the whole column lights up
+  top=max(top,.01);
+  float v=1.-smoothstep(top*.1,top,u.y);
+  float saw=pow(f,2.2)*(1.-smoothstep(.985,1.,f));
   float e=saw*v*(.35+ramp*.95+l*.5+near*2.);
   vec3 q=mix(vec3(.42,.015,0.),vec3(1.,.17,.01),smoothstep(0.,.45,e));
   q=mix(q,vec3(1.,.56,.08),smoothstep(.4,.85,e));
@@ -62,17 +64,22 @@ export function LightBars({ className, count = 34, gain = 1, shape = "rise" }: {
     };
     const size = () => {
       const d = Math.min(devicePixelRatio, 1.5);
-      c.width = Math.max(1, c.clientWidth * d);
-      c.height = Math.max(1, c.clientHeight * d);
+      const w = Math.max(1, Math.round(c.clientWidth * d));
+      const h = Math.max(1, Math.round(c.clientHeight * d));
+      // Setting the size clears the canvas, so do it only when it changed and repaint at once
+      if (c.width === w && c.height === h) return;
+      c.width = w;
+      c.height = h;
       gl.viewport(0, 0, c.width, c.height);
       gl.uniform1f(un, c.clientWidth < 700 ? Math.round(count * 0.5) : count);
-      if (calm) draw(0);
+      cancelAnimationFrame(raf);
+      draw(calm ? 0 : performance.now());
     };
     const ro = new ResizeObserver(size);
     ro.observe(c);
     const io = new IntersectionObserver(([e]) => {
       cancelAnimationFrame(raf);
-      if (e.isIntersecting) raf = requestAnimationFrame(draw);
+      if (e.isIntersecting && !calm) raf = requestAnimationFrame(draw);
     });
     io.observe(c);
     const move = (e: PointerEvent) => {

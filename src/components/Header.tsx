@@ -63,15 +63,15 @@ export function Header() {
   }, [open]);
 
   return (
-    <header ref={header} onPointerLeave={hover(false)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMega(false); }} className={`fixed inset-x-0 top-0 z-[100] ${mega ? "md:text-ink" : ""}`} style={{ viewTransitionName: "site-header" }}>
+    <header ref={header} onPointerLeave={hover(false)} onBlur={(e) => { if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setMega(false); }} className={`fixed inset-x-0 top-0 z-[100] ${mega ? "md:text-ink" : ""} ${open ? "max-md:text-ink" : "max-md:transition-[color] max-md:delay-200 max-md:duration-0"}`} style={{ viewTransitionName: "site-header" }}>
       <a href="#main" className="btn btn-hot sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10">Skip to content</a>
-      <div className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink from-35% via-ink/85 via-70% to-transparent md:h-32 transition-opacity duration-500 ${solid || open ? "opacity-100" : "opacity-0"}`} />
+      <div className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-ink from-35% via-ink/85 via-70% to-transparent md:h-32 transition-opacity duration-500 ${solid && !open ? "opacity-100" : "opacity-0"}`} />
       <MegaMenu open={mega} onEnter={hover(true)} onPick={shut} />
       <div className="gutter relative flex h-20 items-center justify-between md:h-24">
         <Link href="/" aria-label={`${site.name}, home`} onClick={shut} className="transition-colors duration-300 hover:text-ember">
           <Logo className="site-logo w-13 md:w-16" />
         </Link>
-        <div className="flex items-center gap-4 md:gap-8 lg:gap-11">
+        <div className="flex items-center gap-3 md:gap-8 lg:gap-11">
           <nav aria-label="Main" className="hidden items-center gap-8 md:flex lg:gap-11">
             {nav.map((n) => n.href === "/services" ? (
               <div key={n.href} onPointerEnter={hover(true)} className="relative -my-8 flex items-center py-8">
@@ -87,23 +87,20 @@ export function Header() {
               <Link key={n.href} href={n.href} onPointerEnter={hover(false)} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="link">{n.label}</Link>
             ))}
           </nav>
-          <Link href="/contact" onPointerEnter={hover(false)} onClick={shut} className="btn btn-hot max-md:min-h-11 max-md:px-4 max-md:py-2 max-[359px]:hidden">Get a Quote</Link>
-          <button type="button" className="-mr-3 flex h-12 items-center gap-3 px-3 md:hidden" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
-            <span aria-hidden="true" className="relative block h-3 w-6">
-              <span className={`absolute left-0 h-0.5 w-6 bg-bone transition-all duration-300 ${open ? "top-[5px] rotate-45" : "top-0"}`} />
-              <span className={`absolute left-0 h-0.5 bg-bone transition-all duration-300 ${open ? "top-[5px] w-6 -rotate-45" : "top-2.5 w-4"}`} />
-            </span>
-            {open ? "Close" : "Menu"}
+          <button type="button" className="burger md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
+            <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" /><circle className="ring" cx="22" cy="22" r="21" pathLength="1" /></svg>
+            <i /><i /><i />
           </button>
+          <Link href="/contact" onPointerEnter={hover(false)} onClick={shut} className="btn btn-hot max-md:min-h-11 max-md:px-4 max-md:py-2">Get a Quote</Link>
         </div>
       </div>
-      <div id="menu" data-lenis-prevent inert={!open} className={`fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-ink pt-24 pb-12 transition-[clip-path,visibility] duration-600 ease-out-expo md:hidden ${open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"}`}>
+      <div id="menu" data-lenis-prevent inert={!open} className={`fixed inset-0 -z-10 flex flex-col overflow-y-auto bg-[#f1ebe5] pt-24 pb-12 transition-[clip-path,visibility] duration-600 ease-out-expo md:hidden ${open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"}`}>
         <nav aria-label="Mobile" className="gutter mt-auto flex flex-col gap-2">
           {[{ href: "/", label: "Home" }, ...nav].map((n) => (
             <div key={n.href}>
               <div className="flex items-center justify-between">
-                <Link href={n.href} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="display py-2 text-[13vw] aria-[current=page]:text-ember">{n.label}</Link>
-                {n.href === "/services" && <button type="button" aria-label="All services" aria-expanded={sub} aria-controls="menu-services" onClick={() => setSub(!sub)} className="grid h-13 w-13 place-items-center rounded-full bg-[#241814] [&_svg]:w-6"><Chevron up={sub} /></button>}
+                <Link href={n.href} onClick={shut} aria-current={path === n.href ? "page" : undefined} className="display py-2 text-[13vw] aria-[current=page]:text-[#c92a00]">{n.label}</Link>
+                {n.href === "/services" && <button type="button" aria-label="All services" aria-expanded={sub} aria-controls="menu-services" onClick={() => setSub(!sub)} className="grid h-13 w-13 place-items-center rounded-full border border-ink/35 [&_svg]:w-5"><Chevron up={sub} /></button>}
               </div>
               {n.href === "/services" && (
                 <ul id="menu-services" hidden={!sub} className="border-l-2 border-ember py-1 pl-5">
@@ -112,7 +109,7 @@ export function Header() {
               )}
             </div>
           ))}
-          <a href={site.contact.phoneHref} className="mt-6 text-xl text-ash">{site.contact.phone}</a>
+          <a href={site.contact.phoneHref} className="mt-6 text-xl text-[#5c4f49]">{site.contact.phone}</a>
         </nav>
       </div>
     </header>

@@ -12,23 +12,23 @@ export function Footer() {
   const c = site.contact;
   return (
     <footer className="relative overflow-hidden bg-[#0f0d0d]">
-      <div className="gutter relative z-10 grid gap-14 pt-20 pb-[27vw] md:grid-cols-[1.6fr_1fr_1fr] md:pt-28 md:pb-[13vw]">
+      <div className="gutter relative z-10 grid gap-10 pt-16 md:gap-14 pb-[27vw] md:grid-cols-[1.6fr_1fr_1fr] md:pt-28 md:pb-[13vw]">
         <div>
-          <p className="display -mt-[0.06em] text-[clamp(2.4rem,5.4vw,5.6rem)]">Bring us<br />your car.</p>
-          <div className="mt-10 flex items-stretch gap-6">
-            <Logo className="h-23 w-auto text-bone" />
-            <div className="flex flex-col items-start justify-between">
-              <Link href="/contact" className="btn btn-hot">Start a build</Link>
+          <p className="display -mt-[0.06em] text-[calc((100vw-2.5rem)*0.115)] whitespace-nowrap md:text-[clamp(2.4rem,5.4vw,5.6rem)]">Bring us <br className="max-md:hidden" />your car.</p>
+          <div className="mt-7 flex items-stretch gap-5 md:mt-10 md:gap-6">
+            <Logo className="h-23 w-auto shrink-0 text-bone" />
+            <div className="flex grow flex-col items-stretch justify-between md:grow-0 md:items-start">
+              <Link href="/contact" className="btn btn-hot max-md:min-h-14 max-md:justify-center max-md:text-lg">Start a build</Link>
               <p className="text-sm text-[#c9c0bc]">© {site.name}</p>
             </div>
           </div>
         </div>
-        <nav aria-label="Footer" className="flex flex-col items-start gap-1 text-lg">
+        <nav aria-label="Footer" className="flex justify-between text-lg md:flex-col md:items-start md:justify-start md:gap-1">
           {nav.map((n) => <Link key={n.href} href={n.href} className="link">{n.label}</Link>)}
         </nav>
         <div className="flex flex-col items-start gap-1 text-lg">
           <a className="link" href={c.phoneHref}>{c.phone}</a>
-          <a className="link break-all" href={`mailto:${c.email}`}>{c.email}</a>
+          <a className="link text-amber max-md:text-[min(1.125rem,5.2vw)]" href={`mailto:${c.email}`}>{c.email}</a>
           <a className="link" href={site.directions} target="_blank" rel="noreferrer">{c.street}<br />{site.city} {site.zip}</a>
           <ul aria-label="Social media" className="mt-4 -ml-2.5 flex">
             {socials.map((s) => {

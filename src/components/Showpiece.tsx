@@ -43,13 +43,24 @@ export function Showpiece() {
     });
 
     const mm = gsap.matchMedia();
-    mm.add({ wide: "(min-width: 900px)", tall: "(max-width: 899px)" }, (c) => {
+    mm.add({ wide: "(min-width: 900px)", tall: "(max-width: 899px)", portrait: "(orientation: portrait)" }, (c) => {
       const wide = c.conditions!.wide;
       const hero = wide ? { x: 0, y: 0.0, scale: 0.98 } : { x: 0, y: 0.06, scale: Math.min(0.66, (innerWidth / innerHeight) * 1.12) };
-      const svc = wide ? { x: 0.22, y: -0.02, scale: 1.08 } : { x: 0, y: 0.2, scale: Math.min(0.62, (innerWidth / innerHeight) * 1.15) };
+      const panels = gsap.utils.toArray<HTMLElement>(".svc-panel", root.current);
+      // On phones the object sits midway between the header and the highest title, whatever the screen height
+      const between = () => {
+        const box = panels[0].getBoundingClientRect();
+        // A phone on its side has no room above the title, so the object goes beside it
+        if (box.width > box.height) return { x: 0.24, y: -0.08, scale: 1 };
+        const head = document.querySelector("header > .gutter")!.clientHeight;
+        const text = Math.min(...panels.map((p) => p.firstElementChild!.getBoundingClientRect().top)) - box.top;
+        // At scale 1 the widest object, the road wheel, is 0.7 of the screen height
+        const scale = Math.min(0.72, (box.width / box.height) * 1.2, ((text - head) / box.height) * 1.3);
+        return { x: 0, y: 0.5 - (head + text) / 2 / box.height, scale };
+      };
+      const svc = wide ? { x: 0.22, y: -0.02, scale: 1.08 } : between();
       Object.assign(s, hero, { side: 0, turn: 0, roll: 0, explode: 0 });
 
-      const panels = gsap.utils.toArray<HTMLElement>(".svc-panel", root.current);
       gsap.set(panels, { autoAlpha: 0 });
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -93,7 +104,16 @@ export function Showpiece() {
       return () => gsap.set(panels, { clearProps: "all" });
     });
     ScrollTrigger.sort();
-    return () => { off(); mm.revert(); };
+    // Phone sizes are measured, so measure again when the width changes. Height alone is just the address bar.
+    let width = innerWidth, wait = 0;
+    const resized = () => {
+      if (innerWidth === width) return;
+      width = innerWidth;
+      clearTimeout(wait);
+      if (width < 900) wait = window.setTimeout(() => gsap.matchMediaRefresh(), 200);
+    };
+    window.addEventListener("resize", resized);
+    return () => { off(); clearTimeout(wait); window.removeEventListener("resize", resized); mm.revert(); };
   }, { scope: root });
 
   return (
@@ -109,9 +129,9 @@ export function Showpiece() {
           <p className="max-w-[21ch] text-2xl leading-tight md:text-[clamp(1.6rem,2.3vw,2.5rem)]">
             High end audio, custom interiors and custom wheels. <span className="text-amber">Dallas, Texas.</span>
           </p>
-          <div className="flex flex-wrap gap-2 sm:gap-3">
+          <div className="flex items-center gap-2 max-md:justify-between sm:gap-3">
             <BassButton />
-            <Link href="/contact" className="btn btn-hot">Start a build</Link>
+            <Link href="/contact" className="btn btn-hot max-md:order-first">Start a build</Link>
           </div>
         </div>
 
@@ -125,7 +145,7 @@ export function Showpiece() {
               <ul className="svc-bit mt-5 hidden w-max gap-x-10 gap-y-2 whitespace-nowrap text-ash min-[900px]:grid min-[1360px]:grid-cols-[auto_auto]">
                 {sv.items.map((t) => <li key={t} className="dot">{t}</li>)}
               </ul>
-              <Link href={`/services#${sv.id}`} className="svc-bit btn btn-hot mt-6 min-[900px]:mt-8">See {sv.name.toLowerCase()}</Link>
+              <Link href={`/services#${sv.id}`} aria-label={`See Services: ${sv.name}`} className="svc-bit btn btn-hot mt-6 min-[900px]:mt-8">See Services</Link>
             </div>
           </div>
         ))}
