@@ -26,13 +26,13 @@ export function MegaMenu({ open, onEnter, onPick }: { open: boolean; onEnter: (e
           </div>
         </div>
         <div className="col-span-7">
-          <p className="display mega-in text-[clamp(2rem,3vw,3.2rem)] text-ember">Services</p>
+          <p className="display mega-in text-[clamp(2rem,3vw,3.2rem)] font-bold text-[#ff5a1f]">Services</p>
           <ul className="mt-5 grid-cols-2 gap-x-8 max-xl:gap-x-5 lg:grid lg:grid-flow-col lg:grid-rows-7">
             {allServices.map((v, i) => (
               <li key={v.id} className="mega-in" style={{ "--i": i + 1 } as React.CSSProperties}>
                 <Link href={`/services#${v.id}`} onClick={onPick} onPointerEnter={() => show(i)} onFocus={() => show(i)}
-                  className={`flex items-center gap-3 border-b border-[#d6cbc2] py-2.5 text-lg whitespace-nowrap transition-colors duration-200 max-xl:text-[0.95rem] max-lg:py-1.5 ${i === now ? "font-semibold text-[#c92a00]" : ""}`}>
-                  <span aria-hidden="true" className={`h-2 shrink-0 bg-ember transition-[width] duration-300 ease-out-expo ${i === now ? "w-5" : "w-0 -ml-3"}`} />
+                  className={`flex items-center gap-3 border-b border-[#d6cbc2] py-2.5 text-lg whitespace-nowrap transition-colors duration-200 max-xl:text-[0.95rem] max-lg:py-1.5 ${i === now ? "font-semibold text-[#ff5a1f]" : ""}`}>
+                  <span aria-hidden="true" className={`h-2 shrink-0 bg-[#ff5a1f] transition-[width] duration-300 ease-out-expo ${i === now ? "w-5" : "w-0 -ml-3"}`} />
                   {v.name}
                 </Link>
               </li>
